@@ -15,7 +15,7 @@ This repository houses the Governance, Risk, and Compliance (GRC) audit readines
 
 Core governance documents completed so far:
 
-- `docs/01-scope-and-authorisation.md` — Dated Scope & Authorisation Statement, Rules of Engagement, ISO/IEC 27001:2022 control alignment, Lab-Only confirmation, and pre-testing sign-off block.
+- [`docs/01-scope-and-authorisation.md`] — Dated Scope & Authorisation Statement, Rules of Engagement, ISO/IEC 27001:2022 control alignment, Lab-Only confirmation, and pre-testing sign-off block.
 - `docs/02-test-plan.md` — Structured Test Plan mapping all six core modules to planned tests, expected evidence, lab environments, and ISO/IEC 27001:2022 Annex A controls.
 - `docs/03-decision-log.md` — Architecture & Governance Decision Log (`DL-001` staging-only testing vs. production; `DL-002` attacker-gain ranking & formal risk acceptances).
 - `docs/04-control-mapping-matrix.md` — ISO/IEC 27001:2022 Annex A & NIST CSF 2.0 Control Mapping Matrix linking all six core modules to sensitive data touched, current-state ratings (`Present` / `Partial` / `Missing`), and named evidence artefacts.
