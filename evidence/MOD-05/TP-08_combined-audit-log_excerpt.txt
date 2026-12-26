@@ -1,0 +1,14 @@
+# Combined Audit Log Sample: TP-08 / MOD-05 — Cross-Scenario Security Events (Synthetic Lab Sample)
+# Source: Aggregated excerpt from local lab auth, API, and DB logs (127.0.0.1:3000)
+# Purpose: Lets an auditor grep/awk all three Task 4 finding patterns in one file.
+
+2026-12-26T09:14:02.120Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:14:03.645Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:14:05.318Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:14:07.104Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:14:08.918Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:14:10.493Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" path="/rest/user/login" status=401 finding="F-01" control="CM-01" risk="R-09"
+2026-12-26T09:22:19.482Z WARN  api_gateway  event=resource_read actor_id=101 path="/api/loans/1002" resource_owner_id=102 status=200 cross_account_read=true finding="F-02" control="CM-04" risk="R-04"
+2026-12-26T09:22:22.110Z WARN  api_gateway  event=resource_read actor_id=101 path="/api/loans/1003" resource_owner_id=103 status=200 cross_account_read=true finding="F-02" control="CM-04" risk="R-04"
+2026-12-26T09:31:04.018Z ERROR db_client    event=query_failed endpoint="/rest/user/login" error="SQLITE_ERROR" status=500 finding="F-03" control="CM-07" risk="R-02"
+2026-12-26T09:31:12.441Z WARN  auth_service event=login_success matched_user="admin@lab.local" input_email_raw="admin@lab.local'--" password_verified=false status=200 finding="F-03" control="CM-07" risk="R-02"
