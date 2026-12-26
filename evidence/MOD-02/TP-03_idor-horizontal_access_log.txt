@@ -1,7 +1,0 @@
-# Access Log Excerpt: TP-03 / MOD-02 — Horizontal IDOR on Borrower Record (Synthetic Lab Sample)
-# Source: Local isolated lab API access logger (127.0.0.1:3000, synthetic data only)
-# Linked Control: CM-04 | Linked Risk: R-04 | Linked Finding: F-02
-
-2026-12-26T09:22:14.205Z INFO  api_gateway event=resource_read actor_id=101 actor_email="borrower_a@lab.local" src_ip="127.0.0.1" method="GET" path="/api/loans/1001" resource_owner_id=101 status=200 ownership_check="skipped"
-2026-12-26T09:22:19.482Z WARN  api_gateway event=resource_read actor_id=101 actor_email="borrower_a@lab.local" src_ip="127.0.0.1" method="GET" path="/api/loans/1002" resource_owner_id=102 status=200 ownership_check="skipped" cross_account_read=true
-2026-12-26T09:22:22.110Z WARN  api_gateway event=resource_read actor_id=101 actor_email="borrower_a@lab.local" src_ip="127.0.0.1" method="GET" path="/api/loans/1003" resource_owner_id=103 status=200 ownership_check="skipped" cross_account_read=true
