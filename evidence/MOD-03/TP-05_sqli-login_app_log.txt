@@ -1,0 +1,7 @@
+# Application & DB Log Excerpt: TP-05 / MOD-03 — SQL Injection Probe (Synthetic Lab Sample)
+# Source: Local isolated lab backend logger (127.0.0.1:3000, synthetic data only)
+# Linked Control: CM-07 | Linked Risk: R-02 | Linked Finding: F-03
+
+2026-12-26T09:31:04.018Z ERROR db_client event=query_failed endpoint="/rest/user/login" src_ip="127.0.0.1" driver="sqlite3" error="SQLITE_ERROR: near ''' syntax error" query_type="raw_string_concat" status=500
+2026-12-26T09:31:12.441Z WARN  auth_service event=login_success endpoint="/rest/user/login" src_ip="127.0.0.1" matched_user="admin@lab.local" role="admin" input_email_raw="admin@lab.local'--" query_type="raw_string_concat" password_verified=false status=200
+2026-12-26T09:31:12.444Z INFO  audit_service event=token_issued actor="admin@lab.local" role="admin" token_redacted=true
