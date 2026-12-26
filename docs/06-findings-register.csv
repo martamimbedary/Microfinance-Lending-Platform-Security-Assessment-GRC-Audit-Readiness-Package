@@ -1,0 +1,4 @@
+Finding ID,Title,Module,Test ID,Control ID,ISO 27001,NIST CSF 2.0,Risk ID,Risk Rank,Attacker-Gain Tier,HTTP Capture Path,Proving Log Path,Owner Role,Target Date,Status
+F-01,Missing Failed-Login Rate Limiting / Lockout (Brute-Force Pattern),MOD-01,TP-01,CM-01,A.8.5,PR.AA-03,R-09,9,Tier 3 - Account Takeover,evidence/MOD-01/TP-01_brute-force_http_capture.txt,evidence/MOD-01/TP-01_brute-force_auth_log.txt,Backend Dev B,2027-02-12,Open
+F-02,Horizontal IDOR Exposing Another Borrower's Loan & PII Record,MOD-02,TP-03,CM-04,A.5.15,PR.AA-05,R-04,4,Tier 2 - Bulk PII Extraction,evidence/MOD-02/TP-03_idor-horizontal_http_capture.txt,evidence/MOD-02/TP-03_idor-horizontal_access_log.txt,Backend Dev A,2027-01-22,Open
+F-03,SQL Injection Authentication Bypass & Verbose SQL Error Exposure,MOD-03,TP-05,CM-07,A.8.28,PR.PS-06,R-02,2,Tier 1 - Full Platform / Fraud,evidence/MOD-03/TP-05_sqli-login_http_capture.txt,evidence/MOD-03/TP-05_sqli-login_app_log.txt,Backend Lead,2027-01-15,Open
