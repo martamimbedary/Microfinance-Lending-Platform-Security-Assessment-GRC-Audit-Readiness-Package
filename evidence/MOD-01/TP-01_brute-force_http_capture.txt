@@ -1,0 +1,83 @@
+# Evidence Capture: TP-01 / MOD-01 — Failed-Login Brute-Force Pattern (Synthetic Lab Sample)
+# Target: http://127.0.0.1:3000 (OWASP Juice Shop — local isolated lab)
+# Data Rule: 100% synthetic sample account (borrower_a@lab.local); NO real systems or PII
+# Timestamp: 2026-12-26T09:14:02Z – 2026-12-26T09:14:11Z
+# Linked Control: CM-01 (ISO 27001 A.8.5 | NIST CSF 2.0 PR.AA-03)
+# Linked Risk: R-09 (Weak login security & missing brute-force throttling)
+# Linked Finding: F-01
+
+=== ATTEMPT 1 of 6 (2026-12-26T09:14:02.114Z) ===
+--- REQUEST ---
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+User-Agent: curl/8.5.0
+Content-Type: application/json
+Accept: application/json
+Content-Length: 56
+
+{"email":"borrower_a@lab.local","password":"WrongPass1"}
+
+--- RESPONSE ---
+HTTP/1.1 401 Unauthorized
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+Date: Sat, 26 Dec 2026 09:14:02 GMT
+Connection: close
+
+Invalid email or password.
+
+=== ATTEMPT 2 of 6 (2026-12-26T09:14:03.640Z) ===
+--- REQUEST ---
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Content-Length: 56
+
+{"email":"borrower_a@lab.local","password":"WrongPass2"}
+
+--- RESPONSE ---
+HTTP/1.1 401 Unauthorized
+Date: Sat, 26 Dec 2026 09:14:03 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+
+Invalid email or password.
+
+=== ATTEMPT 5 of 6 (2026-12-26T09:14:08.912Z) ===
+--- REQUEST ---
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Content-Length: 56
+
+{"email":"borrower_a@lab.local","password":"WrongPass5"}
+
+--- RESPONSE ---
+HTTP/1.1 401 Unauthorized
+Date: Sat, 26 Dec 2026 09:14:08 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+
+Invalid email or password.
+
+=== ATTEMPT 6 of 6 (2026-12-26T09:14:10.488Z) — NO 429 / NO LOCKOUT ===
+--- REQUEST ---
+POST /rest/user/login HTTP/1.1
+Host: 127.0.0.1:3000
+Content-Type: application/json
+Content-Length: 56
+
+{"email":"borrower_a@lab.local","password":"WrongPass6"}
+
+--- RESPONSE ---
+HTTP/1.1 401 Unauthorized
+Date: Sat, 26 Dec 2026 09:14:10 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 26
+
+Invalid email or password.
+
+# RESULT: FAIL — 6 consecutive failed logins in 8.4 seconds all returned HTTP 401
+# with zero Retry-After header, zero HTTP 429 throttling, and zero account lockout.

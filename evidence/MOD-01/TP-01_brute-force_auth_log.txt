@@ -1,0 +1,11 @@
+# Auth Log Excerpt: TP-01 / MOD-01 — Failed-Login Brute-Force Pattern (Synthetic Lab Sample)
+# Source: Local isolated lab auth logger (127.0.0.1:3000, synthetic data only)
+# Linked Control: CM-01 | Linked Risk: R-09 | Linked Finding: F-01
+
+2026-12-26T09:14:02.120Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=1 lockout_triggered=false
+2026-12-26T09:14:03.645Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=2 lockout_triggered=false
+2026-12-26T09:14:05.318Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=3 lockout_triggered=false
+2026-12-26T09:14:07.104Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=4 lockout_triggered=false
+2026-12-26T09:14:08.918Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=5 lockout_triggered=false
+2026-12-26T09:14:10.493Z WARN  auth_service event=login_failed actor="borrower_a@lab.local" src_ip="127.0.0.1" method="POST" path="/rest/user/login" status=401 reason="invalid_credentials" attempt_window_10s=6 lockout_triggered=false
+2026-12-26T09:14:10.495Z INFO  alert_service event=threshold_check rule="failed_login_spike" threshold_configured=false alert_sent=false
