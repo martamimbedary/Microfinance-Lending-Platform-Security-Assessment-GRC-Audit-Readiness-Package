@@ -51,7 +51,7 @@ Exact `curl` and `grep`/`awk` commands live in **[`docs/06-findings-register.md`
 2. Open **Settings → Pages → Build and deployment**.
 3. Under **Source**, choose **Deploy from a branch** → Branch: `main`, Folder: `/ (root)` → **Save**.
 4. GitHub Pages serves `index.html` cleanly (`.nojekyll` disables Jekyll processing).
-5. Deployed page → **[`Page`](https://martamimbedary.github.io/Microfinance-Lending-Platform-Security-Assessment-GRC-Audit-Readiness-Package/)**
+5. Deployed page → **[`Page`] (https://martamimbedary.github.io/Microfinance-Lending-Platform-Security-Assessment-GRC-Audit-Readiness-Package/)**
 
 ---
 
