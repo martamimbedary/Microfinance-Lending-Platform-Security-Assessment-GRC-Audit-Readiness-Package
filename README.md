@@ -28,8 +28,6 @@ This repository prepares a **fictional microfinance lender** (40,000 borrowers, 
 | **6** | **[`docs/06-findings-register.md`](docs/06-findings-register.md)** *(+ [`.csv`](docs/06-findings-register.csv))* & **[`evidence/`](evidence/)** | Proves `F-01` (brute force), `F-02` (IDOR), and `F-03` (SQLi) with 7 synthetic lab-format `.txt` HTTP captures and logs + `curl` reproduction steps. |
 | **7** | **[`policies/`](policies/)** | Five one-page plain-language policies: Access Control, Secrets Management, Logging & Monitoring, Secure SDLC, and Incident Response. |
 | **8** | **[`docs/07-developer-backlog.md`](docs/07-developer-backlog.md)** *(+ [`.csv`](docs/07-developer-backlog.csv))* | 16 prioritized engineering tickets (`SEC-01`–`SEC-16`): **9.5 dev-days This Sprint** (24% capacity) and **15.5 dev-days Next Quarter**. |
-| **Demo** | **[`docs/09-demo-recording-script.md`](docs/09-demo-recording-script.md)** | Timed 2:45 walkthrough script ready for OBS Studio or Loom. |
-
 ---
 
 ## How Developers Work the Backlog & Maintain Policies
@@ -55,6 +53,7 @@ Exact `curl` and `grep`/`awk` commands live in **[`docs/06-findings-register.md`
 2. Open **Settings → Pages → Build and deployment**.
 3. Under **Source**, choose **Deploy from a branch** → Branch: `main`, Folder: `/ (root)` → **Save**.
 4. GitHub Pages serves `index.html` cleanly (`.nojekyll` disables Jekyll processing).
+5. Deployed page → **[`Page`](https://martamimbedary.github.io/Microfinance-Lending-Platform-Security-Assessment-GRC-Audit-Readiness-Package/)**
 
 ---
 
@@ -77,7 +76,6 @@ Exact `curl` and `grep`/`awk` commands live in **[`docs/06-findings-register.md`
 │   ├── 07-developer-backlog.md
 │   ├── 07-developer-backlog.csv
 │   ├── 08-board-executive-summary.md   # 2-page executive brief
-│   └── 09-demo-recording-script.md     # 2–3 min walkthrough script
 ├── evidence/
 │   ├── MOD-01/
 │   │   ├── TP-01_brute-force_http_capture.txt
