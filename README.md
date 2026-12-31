@@ -8,8 +8,6 @@
 **Current Milestone:** **Task 6 — Final Handover Package (6 of 6 Tasks Completed)**
 
 - **Live Handover Site (GitHub Pages):** Open [`index.html`](index.html) locally, or enable **Settings → Pages → Deploy from branch (`main`, `/ (root)`)** on GitHub (`.nojekyll` is already included).
-- **2–3 Minute Demo Recording:** *(Insert your Loom / YouTube Unlisted link after recording using [`docs/09-demo-recording-script.md`](docs/09-demo-recording-script.md): `https://your-demo-link-here`)*
-
 ---
 
 ## Stranger's Quick Guide — What Every Deliverable Does
