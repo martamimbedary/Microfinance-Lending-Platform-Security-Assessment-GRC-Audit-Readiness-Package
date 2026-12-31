@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microfinance Lending Platform — GRC Audit Readiness Handover</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #142033;
+      --muted: #4b5a72;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1f9;
+      --border: #d9e2ec;
+      --ok: #1f6f4a;
+      --warn: #9a5b13;
+      --crit: #a61b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 2rem 1.25rem 1.5rem;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ec5eb;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 1.85rem; line-height: 1.25; }
+    header p { margin: 0; color: #d5dfec; max-width: 780px; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+    }
+    nav .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 1.5rem 1.25rem 3rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin: 0 0 1.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.95rem 1rem;
+    }
+    .kpi strong { display: block; font-size: 1.55rem; color: var(--ink); line-height: 1.15; }
+    .kpi span { font-size: 0.85rem; color: var(--muted); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+    }
+    h3 { margin: 1.1rem 0 0.45rem; font-size: 1.02rem; }
+    p { margin: 0 0 0.75rem; }
+    ul { margin: 0.3rem 0 0.8rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.3rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0 1rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-crit { background: #fdeaea; color: var(--crit); }
+    .b-warn { background: #fdf4e7; color: var(--warn); }
+    .b-ok   { background: #e8f5ee; color: var(--ok); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1rem;
+      background: #fafcff;
+    }
+    .card h3 { margin-top: 0; color: var(--ink); }
+    .card p { font-size: 0.89rem; color: var(--muted); margin-bottom: 0.55rem; }
+    .card a { color: var(--accent); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      margin: 0.75rem 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+    code {
+      background: #eef2f7;
+      padding: 0.1rem 0.32rem;
+      border-radius: 3px;
+      font-size: 0.86em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Ezitech Case Study CS-501 · ISO/IEC 27001:2022 &amp; NIST CSF 2.0</div>
+      <h1>Microfinance Lending Platform — GRC Audit Readiness Package</h1>
+      <p>Executive handover portal for a fictional lender serving <strong>40,000 borrowers</strong> (web platform + Android app, 4 developers). Prepared by <strong>Md Ashikur Rahman</strong> · Final Package Date: <strong>29 December 2026</strong> · Synthetic lab data only.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Handover navigation">
+    <div class="wrap">
+      <a href="#board-summary">Board Summary</a>
+      <a href="#deliverables">All Deliverables</a>
+      <a href="#evidence">Evidence Pack</a>
+      <a href="#policies">Policies (5)</a>
+      <a href="#decisions">Decision Log</a>
+      <a href="#demo">Demo Video</a>
+      <a href="README.md">README</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="kpi-grid">
+      <div class="kpi"><strong>18</strong><span>ISO/NIST controls mapped (1 Present · 9 Partial · 8 Missing)</span></div>
+      <div class="kpi"><strong>18</strong><span>Risks ranked by attacker gain (16 Mitigate · 2 Accept)</span></div>
+      <div class="kpi"><strong>3</strong><span>Reproducible synthetic-lab findings (F-01, F-02, F-03)</span></div>
+      <div class="kpi"><strong>5</strong><span>One-page plain-language policies for 4 developers</span></div>
+      <div class="kpi"><strong>9.5d</strong><span>Sprint 1 cap (24% of 40d capacity; 15.5d in Q1)</span></div>
+    </div>
+
+    <section id="board-summary">
+      <h2>Two-Page Board-Level Executive Summary</h2>
+      <p class="callout"><strong>Full Markdown version:</strong> <a href="docs/08-board-executive-summary.md">docs/08-board-executive-summary.md</a> — prepared in plain language for the Board of Directors after a competitor breach.</p>
+
+      <h3>Page 1 — What We Found &amp; Borrower Impact</h3>
+      <p>Almost half of basic protective controls (<strong>8 of 18</strong>) are missing across access control, injection defense, secrets management, and monitoring. Three reproducible synthetic-lab findings illustrate the real-world harm to <strong>40,000 borrowers' national IDs, bank details, and repayment histories</strong>:</p>
+      <ul>
+        <li><span class="badge b-crit">Tier 1 · R-02</span> <strong>SQL Injection Login Bypass (<code>F-03</code>):</strong> Crafted login input bypassed password verification and leaked database structure—capable of exposing the full borrower database in production.</li>
+        <li><span class="badge b-warn">Tier 2 · R-04</span> <strong>Horizontal IDOR on Loan Records (<code>F-02</code>):</strong> Changing a loan ID allowed one synthetic borrower to read another borrower's national ID, bank account, and overdue balance (<code>HTTP 200</code> instead of <code>403</code>).</li>
+        <li><span class="badge b-warn">Tier 3 · R-09</span> <strong>Unthrottled Failed Logins (<code>F-01</code>):</strong> Six rapid wrong passwords all returned <code>HTTP 401</code> with no lockout, rate limit, or alert.</li>
+      </ul>
+      <p>Additional top-priority gaps flagged without live production access include unscanned Git secrets (<code>R-01</code>, Rank 1), missing admin/loan-approval MFA &amp; access reviews (<code>R-03</code>, Rank 3), and Mobile API field over-exposure (<code>R-05</code>, Rank 5).</p>
+
+      <h3>Page 2 — Fix Plan, Trade-Offs &amp; Board Decisions Requested</h3>
+      <p>Security work is capped at <strong>~25% of team capacity (9.5 dev-days in Sprint 1)</strong> so four developers keep shipping features (75% product capacity). Two bounded trade-offs are formally accepted rather than silently ignored: <code>R-18</code> (staging-only scope per <code>DL-001</code>, review <strong>31 Mar 2027</strong>) and <code>R-17</code> (deferred automated CI/DAST pipeline for 90 days, review <strong>07 Apr 2027</strong>).</p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Decision Requested</th><th>Owner</th><th>Approve By</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Approve Sprint 1 security allocation (<strong>9.5 dev-days</strong> for <code>SEC-01</code>–<code>SEC-05</code>)</td><td>Board / Tech Lead</td><td><strong>08 Jan 2027</strong></td></tr>
+          <tr><td>2</td><td>Endorse five one-page security policies (<code>policies/</code>)</td><td>Board / Tech Lead</td><td><strong>15 Jan 2027</strong></td></tr>
+          <tr><td>3</td><td>Ratify formal risk acceptances (<code>R-17</code> &amp; <code>R-18</code>) with review dates</td><td>Board Representative</td><td><strong>15 Jan 2027</strong></td></tr>
+          <tr><td>4</td><td>Approve post-remediation passive read-only production check</td><td>Tech Lead / Ops Lead</td><td><strong>20 Mar 2027</strong></td></tr>
+          <tr><td>5</td><td>Evaluate cyber-liability insurance (optional residual transfer)</td><td>CFO / Board</td><td><strong>31 Mar 2027</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="deliverables">
+      <h2>Complete GRC Deliverable Index</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Scope &amp; Authorisation</h3>
+          <p>Pre-testing scope dated 20 Dec 2026, staging-only rule, own-lab declaration, and Rules of Engagement.</p>
+          <a href="docs/01-scope-and-authorisation.md">01-scope-and-authorisation.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>2. Staging-Copy Test Plan</h3>
+          <p>Non-destructive test matrix (<code>TP-01</code>–<code>TP-09</code>) across all six modules with pass/fail criteria.</p>
+          <a href="docs/02-test-plan.md">02-test-plan.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>3. Control Mapping Matrix</h3>
+          <p>18 high-impact ISO/IEC 27001:2022 Annex A &amp; NIST CSF 2.0 controls linked to sensitive lending data.</p>
+          <a href="docs/04-control-mapping-matrix.md">04-control-mapping-matrix.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>4. Attacker-Gain Risk Register</h3>
+          <p>18 risks ranked by real attacker gain with owners, target dates, and 2 written risk acceptances.</p>
+          <a href="docs/05-risk-register.md">Markdown</a> &nbsp;|&nbsp; <a href="docs/05-risk-register.csv">CSV Export</a>
+        </div>
+        <div class="card">
+          <h3>5. Findings Register</h3>
+          <p><code>F-01</code>–<code>F-03</code> with exact HTTP captures, proving logs, control/risk links, and <code>curl</code> steps.</p>
+          <a href="docs/06-findings-register.md">Markdown</a> &nbsp;|&nbsp; <a href="docs/06-findings-register.csv">CSV Export</a>
+        </div>
+        <div class="card">
+          <h3>6. Developer Action Backlog</h3>
+          <p>16 tickets (<code>SEC-01</code>–<code>SEC-16</code>): 5 This Sprint (9.5d) and 11 Next Quarter (15.5d).</p>
+          <a href="docs/07-developer-backlog.md">Markdown</a> &nbsp;|&nbsp; <a href="docs/07-developer-backlog.csv">CSV Export</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <h2>Evidence Pack (<code>evidence/</code> — Synthetic Local-Lab Text Files)</h2>
+      <p>All captures are synthetic sample artifacts modeled on local OWASP Juice Shop (<code>127.0.0.1:3000</code>) and PortSwigger Web Security Academy labs—zero live borrower data.</p>
+      <table>
+        <thead>
+          <tr><th>Finding</th><th>Module</th><th>HTTP Request/Response Capture</th><th>Proving Log Excerpt</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>F-01</code> (Brute-force)</td>
+            <td><code>MOD-01</code> / <code>TP-01</code></td>
+            <td><a href="evidence/MOD-01/TP-01_brute-force_http_capture.txt">TP-01_brute-force_http_capture.txt</a></td>
+            <td><a href="evidence/MOD-01/TP-01_brute-force_auth_log.txt">TP-01_brute-force_auth_log.txt</a></td>
+          </tr>
+          <tr>
+            <td><code>F-02</code> (Horizontal IDOR)</td>
+            <td><code>MOD-02</code> / <code>TP-03</code></td>
+            <td><a href="evidence/MOD-02/TP-03_idor-horizontal_http_capture.txt">TP-03_idor-horizontal_http_capture.txt</a></td>
+            <td><a href="evidence/MOD-02/TP-03_idor-horizontal_access_log.txt">TP-03_idor-horizontal_access_log.txt</a></td>
+          </tr>
+          <tr>
+            <td><code>F-03</code> (SQLi Auth Bypass)</td>
+            <td><code>MOD-03</code> / <code>TP-05</code></td>
+            <td><a href="evidence/MOD-03/TP-05_sqli-login_http_capture.txt">TP-05_sqli-login_http_capture.txt</a></td>
+            <td><a href="evidence/MOD-03/TP-05_sqli-login_app_log.txt">TP-05_sqli-login_app_log.txt</a></td>
+          </tr>
+          <tr>
+            <td>Combined Audit Log</td>
+            <td><code>MOD-05</code> / <code>TP-08</code></td>
+            <td colspan="2"><a href="evidence/MOD-05/TP-08_combined-audit-log_excerpt.txt">TP-08_combined-audit-log_excerpt.txt</a> (all 3 scenarios in one file for <code>grep</code>/<code>awk</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="policies">
+      <h2>Five One-Page Small-Team Policies (<code>policies/</code>)</h2>
+      <ul>
+        <li><a href="policies/01-access-control-policy.md"><strong>01 — Access Control Policy</strong></a> (ownership checks, RBAC, MFA, login throttling, offboarding)</li>
+        <li><a href="policies/02-secrets-management-policy.md"><strong>02 — Secrets Management Policy</strong></a> (no secrets in Git, vault/env, staging/prod split, rotation)</li>
+        <li><a href="policies/03-logging-and-monitoring-policy.md"><strong>03 — Logging &amp; Monitoring Policy</strong></a> (structured JSON logs, PII redaction, 2 simple alerts)</li>
+        <li><a href="policies/04-secure-sdlc-policy.md"><strong>04 — Secure SDLC Policy</strong></a> (branch protection, 3-point PR check, staging-only rule)</li>
+        <li><a href="policies/05-incident-response-policy.md"><strong>05 — Incident Response Policy</strong></a> (roles, 5-step playbook, annual 30-min tabletop)</li>
+      </ul>
+    </section>
+
+    <section id="decisions">
+      <h2>Governance Decision Log</h2>
+      <p>Full trade-off rationale recorded in <a href="docs/03-decision-log.md"><strong>docs/03-decision-log.md</strong></a>:</p>
+      <ul>
+        <li><strong><code>DL-001</code>:</strong> Staging-copy-only testing vs. production testing (protects 40,000 live borrowers; residual drift tracked as <code>R-18</code>).</li>
+        <li><strong><code>DL-002</code>:</strong> Attacker-gain ranking vs. scanner severity &amp; formal risk acceptances (<code>R-17</code>, <code>R-18</code>).</li>
+        <li><strong><code>DL-003</code>:</strong> 25% sprint capacity cap (<code>9.5d</code> This Sprint vs. <code>15.5d</code> Next Quarter) so the team keeps shipping.</li>
+        <li><strong><code>DL-004</code>:</strong> Zero-build static HTML handover site for reliable GitHub Pages publishing.</li>
+      </ul>
+    </section>
+
+    <section id="demo">
+      <h2>Demo Recording (2–3 Minutes)</h2>
+      <p>A timed 2:45 walkthrough script ready for OBS Studio or Loom is available at <a href="docs/09-demo-recording-script.md"><strong>docs/09-demo-recording-script.md</strong></a>.</p>
+      <p><span class="badge b-ok">Recording Link</span> Replace with your published Loom / YouTube (Unlisted) URL after recording: <code>https://your-demo-link-here</code></p>
+    </section>
+  </main>
+
+  <footer>
+    Ezitech Industry Case Study CS-501 · Prepared by Md Ashikur Rahman · Sample/Synthetic Data Only · Zero-build GitHub Pages site (<code>.nojekyll</code> enabled).
+  </footer>
+</body>
+</html>
