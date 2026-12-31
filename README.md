@@ -7,7 +7,7 @@
 **Assessment Window:** 13 December 2026 – 07 January 2027 *(25 days)*  
 **Current Milestone:** **Task 6 — Final Handover Package (6 of 6 Tasks Completed)**
 
-- **Live Handover Site (GitHub Pages):** Open [`index.html`](index.html) locally, or enable **Settings → Pages → Deploy from branch (`main`, `/ (root)`)** on GitHub (`.nojekyll` is already included).
+- **Live Handover Site:** **[`Github Page`](https://martamimbedary.github.io/Microfinance-Lending-Platform-Security-Assessment-GRC-Audit-Readiness-Package/)**.
 ---
 
 ## Stranger's Quick Guide — What Every Deliverable Does
